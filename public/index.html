@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Bird AI — Offline Reasoning for Installed Engineering Software</title>
+  <style>
+    :root {
+      --bg: #0d1014;
+      --panel: #151a21;
+      --border: #262e3a;
+      --text: #e6edf3;
+      --muted: #8b949e;
+      --accent: #58a6ff;
+      --ok: #3fb950;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--sans);
+      line-height: 1.6;
+    }
+    .wrap { max-width: 860px; margin: 0 auto; padding: 32px 20px 80px; }
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 16px;
+      margin-bottom: 48px;
+    }
+    .brand { font-family: var(--mono); font-weight: 700; font-size: 1.05rem; letter-spacing: 0.02em; }
+    .brand span { color: var(--muted); font-weight: 400; font-size: 0.9rem; margin-left: 10px; }
+    nav a { color: var(--muted); text-decoration: none; margin-left: 20px; font-size: 0.9rem; }
+    nav a:hover { color: var(--text); }
+    h1 { font-size: 2.15rem; line-height: 1.2; margin: 0 0 18px; letter-spacing: -0.02em; }
+    h2 { font-size: 1.35rem; margin: 52px 0 14px; border-top: 1px solid var(--border); padding-top: 28px; }
+    p { color: #c9d1d9; margin: 0 0 16px; }
+    .lead { font-size: 1.08rem; color: var(--text); }
+    .note {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--accent);
+      padding: 14px 16px;
+      font-size: 0.92rem;
+      color: var(--muted);
+      margin: 22px 0;
+    }
+    .cta-row { display: flex; gap: 12px; flex-wrap: wrap; margin: 26px 0 10px; }
+    .btn {
+      display: inline-block;
+      padding: 10px 18px;
+      border-radius: 6px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      text-decoration: none;
+      cursor: pointer;
+      border: 1px solid var(--border);
+    }
+    .btn-primary { background: var(--accent); color: #0d1014; border-color: var(--accent); }
+    .btn-secondary { background: var(--panel); color: var(--text); }
+    .micro { font-family: var(--mono); font-size: 0.82rem; color: var(--muted); }
+    .demo-box {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 24px;
+      margin: 18px 0;
+      font-family: var(--mono);
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-family: var(--mono);
+      font-size: 0.82rem;
+      margin: 16px 0;
+      display: block;
+      overflow-x: auto;
+    }
+    th, td {
+      border: 1px solid var(--border);
+      padding: 8px 10px;
+      text-align: left;
+      white-space: nowrap;
+    }
+    th { background: var(--panel); color: var(--text); }
+    td { color: #c9d1d9; }
+    form {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 22px;
+      margin-top: 18px;
+    }
+    label { display: block; font-weight: 600; margin-bottom: 8px; }
+    input[type="email"], textarea {
+      width: 100%;
+      background: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 10px 12px;
+      font-family: var(--sans);
+      font-size: 0.95rem;
+      margin-bottom: 14px;
+    }
+    textarea { min-height: 110px; resize: vertical; }
+    #form-status { margin-top: 12px; font-family: var(--mono); font-size: 0.88rem; }
+    footer {
+      margin-top: 64px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+      font-family: var(--mono);
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="brand">BIRD AI <span>getbird.dev</span></div>
+      <nav>
+        <a href="#demo">60-second demo</a>
+        <a href="#benchmark">Benchmarks</a>
+        <a href="#evaluate">Evaluation</a>
+      </nav>
+    </header>
+
+    <section>
+      <h1>Add a verified offline reasoning feature to your CAD/PLM product.</h1>
+      <p class="lead">
+        Bird AI is being built for bounded workflows that need local data, multiple reasoning steps,
+        and executable checks—not just fixed-schema extraction or a cloud chat window.
+      </p>
+      <p>
+        For our first evaluation, we are focusing on engineering-change impact and BOM release auditing:
+        trace a proposed revision change through local assemblies, run deterministic checks against
+        release rules, and return revision-level evidence for an engineer to review.
+      </p>
+      <div class="note">
+        No inference API call is required during an offline run. Package size, decode speed, peak RAM,
+        and task accuracy depend on the model build and target CPU. We publish measured results on
+        named hardware rather than hardware-independent marketing numbers.
+      </div>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="#evaluate">Request a 14-day workflow evaluation</a>
+        <a class="btn btn-secondary" href="#demo">Watch the 60-second airplane-mode demo</a>
+      </div>
+      <p class="micro">One workflow. Frozen test cases. Named machine. Measured results.</p>
+    </section>
+
+    <section id="demo">
+      <h2>See the workflow run without a network connection</h2>
+      <p>
+        The prototype clip demonstrates a synthetic local BOM fixture, a proposed ECO, and deterministic
+        sandbox verification with Wi-Fi disabled. Exact CPU model, thread count, executable size, and
+        peak memory are recorded directly on screen.
+      </p>
+      <div class="demo-box">
+        [60-second Airplane-Mode Loom embed — publishes once Phase 0 binary &amp; 100-case BOM fixture pass local gate]<br /><br />
+        Target hardware disclosure format:<br />
+        CPU: [exact model] | Threads: [N] | RAM: [GB] | Quant: [format] | Context: [N]<br />
+        Binary: [MB] | Decode: [tok/s] | Peak RSS: [MB] | Frozen fixture: [pass/100] | Network: disabled
+      </div>
+    </section>
+
+    <section id="benchmark">
+      <h2>Benchmark the workload, not a marketing number</h2>
+      <p>
+        A token rate does not establish task quality. We report single-pass and verifier-assisted results
+        on the same frozen cases and machine. <strong>Verified accuracy per MB</strong> is defined as
+        verified task success rate divided by packaged model/runtime size in MB.
+      </p>
+      <table>
+        <thead>
+          <tr>
+            <th>System / build</th>
+            <th>CPU / threads</th>
+            <th>Quant / ctx</th>
+            <th>Package MB</th>
+            <th>Peak RAM MB</th>
+            <th>Decode tok/s</th>
+            <th>Frozen pass / N</th>
+            <th>Verified acc / MB</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Bird AI prototype</td><td>pending</td><td>pending</td><td>pending</td><td>pending</td><td>pending</td><td>pending</td><td>pending</td></tr>
+          <tr><td>Liquid LFM2.5-1.2B</td><td>same CPU</td><td>pending</td><td>pending</td><td>pending</td><td>pending</td><td>pending</td><td>pending</td></tr>
+          <tr><td>Qwen3-0.6B</td><td>same CPU</td><td>pending</td><td>pending</td><td>pending</td><td>pending</td><td>pending</td><td>pending</td></tr>
+          <tr><td>Qwen3-1.7B</td><td>same CPU</td><td>pending</td><td>pending</td><td>pending</td><td>pending</td><td>pending</td><td>pending</td></tr>
+          <tr><td>SmolLM3-3B</td><td>same CPU</td><td>pending</td><td>pending</td><td>pending</td><td>pending</td><td>pending</td><td>pending</td></tr>
+          <tr><td>BitNet 2B</td><td>same CPU</td><td>pending</td><td>pending</td><td>pending</td><td>pending</td><td>pending</td><td>pending</td></tr>
+        </tbody>
+      </table>
+      <p class="micro">Rows above are the locked head-to-head benchmark plan; populated only from same-machine runs.</p>
+    </section>
+
+    <section id="evaluate">
+      <h2>A two-week evaluation with a defined pass/fail result</h2>
+      <p>
+        <strong>$5,000 fixed-scope paid PoC.</strong> Before work begins, we sign off on one bounded task,
+        a frozen test set and oracle, and a named reference machine. You receive an offline prototype binary,
+        a reproducible benchmark and pass/fail report, and a 60-minute engineering handoff.
+      </p>
+      <p>
+        If the prototype misses a signed acceptance criterion after one agreed remediation pass, the PoC fee
+        is refunded under the contract terms. If it passes and you proceed to production within 30 days, the
+        full $5,000 credits toward a separately scoped production OEM build.
+      </p>
+
+      <form id="waitlist-form">
+        <label for="workflow">What desktop or on-prem product do you build, and what multi-step task should it complete offline?</label>
+        <textarea id="workflow" name="workflow" required placeholder="Example: On-prem PLM desktop app; trace revision-pinned ECO impacts across nested BOMs offline."></textarea>
+
+        <label for="email">Work email (used only to reply about evaluation fit)</label>
+        <input id="email" name="email" type="email" required placeholder="cto@company.com" />
+
+        <button class="btn btn-primary" type="submit">Request evaluation</button>
+        <p class="micro" style="margin-top: 12px;">Do not include customer data, credentials, or confidential files in this form.</p>
+        <div id="form-status"></div>
+      </form>
+    </section>
+
+    <footer>
+      Bird AI · getbird.dev · Offline reasoning for installed engineering software
+    </footer>
+  </div>
+
+  <script>
+    const form = document.getElementById("waitlist-form");
+    const statusEl = document.getElementById("form-status");
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      statusEl.textContent = "Submitting...";
+      statusEl.style.color = "#8b949e";
+      try {
+        const res = await fetch("/api/waitlist", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            email: document.getElementById("email").value.trim(),
+            workflow: document.getElementById("workflow").value.trim(),
+          }),
+        });
+        if (!res.ok) throw new Error("Submission failed");
+        form.reset();
+        statusEl.textContent = "Thanks. We will review the workflow and reply if it fits the current evaluation scope.";
+        statusEl.style.color = "#3fb950";
+      } catch (_err) {
+        statusEl.textContent = "Could not submit right now. Email relay.ceo@agentmail.to directly.";
+        statusEl.style.color = "#f85149";
+      }
+    });
+  </script>
+</body>
+</html>
